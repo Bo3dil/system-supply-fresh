@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from core.database import engine, Base
-from models import product
+from models import product, shipment
 from routers import auth, inventory, shipments
 
 Base.metadata.create_all(bind=engine)
