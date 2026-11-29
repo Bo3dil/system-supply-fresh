@@ -43,3 +43,25 @@ class LogisticService:
     @staticmethod
     def list_shipments(db: Session):
         return db.query(ShipmentModel).all()
+
+    @staticmethod
+    def damage_report(db: Session):
+        shipments = db.query(ShipmentModel).all()
+        damaged = [s for s in shipments if s.status == "DAMAGED"]
+        total = len(shipments)
+        rate = round(len(damaged) / total * 100, 1) if total else 0.0
+        return {
+            "total_shipments": total,
+            "damaged_count": len(damaged),
+            "damage_rate_percent": rate,
+            "damaged_shipments": [
+                {
+                    "id": s.id,
+                    "tracking_number": s.tracking_number,
+                    "product_id": s.product_id,
+                    "quantity": s.quantity,
+                    "arrival_temp": s.arrival_temp,
+                }
+                for s in damaged
+            ],
+        }

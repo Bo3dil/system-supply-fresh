@@ -19,6 +19,11 @@ def list_shipments(db: Session = Depends(get_db)):
     return LogisticService.list_shipments(db)
 
 
+@router.get("/damage-report")
+def damage_report(db: Session = Depends(get_db)):
+    return LogisticService.damage_report(db)
+
+
 @router.get("/{shipment_id}", response_model=ShipmentResponse)
 def get_shipment(shipment_id: int, db: Session = Depends(get_db)):
     return LogisticService.get_shipment(db, shipment_id)
